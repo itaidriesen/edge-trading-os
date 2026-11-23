@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101722">
+<title>EDGE — Trading Operating System</title>
+<style>
+:root{color-scheme:dark;--bg:#080e17;--card:#121f30;--card2:#18283b;--line:#2b3b51;--ink:#eaf3fc;--sub:#a4b6cc;--green:#58d7b1;--red:#ff8492;--amber:#ffce83;--blue:#8cb7ff}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;background:radial-gradient(ellipse at 100% 0%,#1b3248,transparent 40%),var(--bg);color:var(--ink);line-height:1.5}
+header{padding:22px 4vw 13px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px}
+.logo{font-weight:900;font-size:25px;letter-spacing:2px;direction:ltr;color:var(--green)}.logo small{display:block;letter-spacing:1px;color:var(--sub);font-size:10px}
+.shell{max-width:1390px;margin:auto;padding:18px 4vw 65px}.muted,.hint{color:var(--sub)}.hint{font-size:12px}.small{font-size:13px}.tag{display:inline-block;border:1px solid #3a5268;background:#23354b;color:#d5e5f6;border-radius:90px;padding:5px 10px;font-size:11px}
+nav{display:flex;gap:7px;overflow-x:auto;padding:0 0 15px}nav button{flex:none;background:#192739;color:#bfd0e3;border:1px solid #33465d;padding:11px 14px;border-radius:10px}nav button.active{background:#285548;color:#e6fff5;border-color:#57a78c}
+section[hidden]{display:none}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.card{background:linear-gradient(150deg,#142236,#101b2c);border:1px solid var(--line);border-radius:15px;padding:18px;margin-bottom:14px;min-width:0}.metric{font-size:27px;font-weight:800;direction:ltr;text-align:right}.label{font-size:12px;color:var(--sub)}h1{font-size:25px;margin:0 0 4px}h2{font-size:17px;margin:0 0 12px}h3{font-size:14px;margin:14px 0 6px}.row{display:flex;justify-content:space-between;align-items:center;gap:12px}.line{border-top:1px solid var(--line);margin:13px 0}.green{color:var(--green)}.red{color:var(--red)}.amber{color:var(--amber)}
+input,select,textarea{background:#0c1726;border:1px solid #3c526b;border-radius:9px;color:#f5faff;min-height:42px;padding:9px;width:100%;font:inherit}textarea{min-height:90px;resize:vertical}
+label{display:block;font-size:12px;color:#c5d7e8;margin:9px 0 5px}button{font:inherit;cursor:pointer}button.primary{background:var(--green);border:0;color:#081e18;font-weight:800;padding:10px 17px;border-radius:9px}button.secondary{background:#263b52;border:1px solid #435d78;color:var(--ink);padding:9px 13px;border-radius:9px}.controls{display:flex;align-items:end;gap:10px;flex-wrap:wrap}.controls>div{flex:1;min-width:120px}.banner{background:#2d2a27;border:1px solid #635038;border-radius:10px;padding:12px;color:#f5ddbc;font-size:13px;margin:12px 0}
+.check{display:flex;gap:9px;align-items:flex-start;border-bottom:1px solid #29384c;padding:10px 1px;font-size:13px;cursor:pointer}.check input{width:19px;min-height:19px;margin:2px;accent-color:var(--green)}
+.result{padding:15px;border-radius:12px;background:#1d2f40;border:1px solid #476078;margin-top:12px}.mini{font-size:11px;color:var(--sub)}table{width:100%;border-collapse:collapse;font-size:12px}th,td{text-align:right;padding:9px;border-bottom:1px solid #304054}th{color:var(--sub)}.scroll{overflow-x:auto}.pill{border-radius:90px;padding:4px 10px;background:#29483c;color:#80f1c6;display:inline-block;font-size:12px}.btnrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+@media(max-width:860px){.grid{grid-template-columns:repeat(2,1fr)}.grid2{grid-template-columns:1fr}.metric{font-size:22px}}@media(max-width:470px){header{padding:16px}.shell{padding:14px}.grid{grid-template-columns:1fr 1fr}.card{padding:13px}h1{font-size:21px}.controls>div{min-width:100%}}
+</style></head><body>
+<header><div class="logo">EDGE<small>TRADING OPERATING SYSTEM</small></div><div class="tag" id="top-status">Read-only · Flex not configured</div></header>
+<div class="shell">
+<div class="row" style="margin-bottom:16px"><div><h1>מרכז ההחלטות</h1><div class="hint">נתונים, משמעת, ניהול סיכונים — ללא שליחת פקודות מסחר</div></div><div class="tag">Private Alpha</div></div>
+<nav id="nav">
+<button data-page="dashboard" class="active">דשבורד</button><button data-page="scanner">בדיקת מניה</button><button data-page="decision">צ'קליסט</button><button data-page="risk">מחשבון סיכון</button><button data-page="journal">יומן</button><button data-page="indicators">אינדיקטורים</button><button data-page="ibkr">IBKR</button>
+</nav>
+<section id="dashboard">
+<div class="grid">
+<div class="card"><div class="label">פוזיציות בדוח האחרון</div><div class="metric" id="d-pos">—</div><div class="mini">לא נתון חי</div></div>
+<div class="card"><div class="label">עסקאות ביצוע בדוח</div><div class="metric" id="d-exec">—</div><div class="mini">IBKR Flex</div></div>
+<div class="card"><div class="label">רווח ממומש ב־Closed Lots</div><div class="metric" id="d-pnl">—</div><div class="mini">בהתאם לתוכן השאילתה</div></div>
+<div class="card"><div class="label">עמלות בדוח</div><div class="metric" id="d-fees">—</div><div class="mini">אם השדה קיים</div></div>
+</div>
+<div class="grid2">
+<div class="card"><h2>בדיקת שוק</h2><p class="hint">מחירי סוף יום של SPY ו-QQQ, אם ספק הנתונים הציבורי זמין. אין לראות בנתונים אישור מסחר בזמן אמת.</p><button class="primary" id="regime-button">רענון מצב שוק</button><div id="regime-output" class="result">לא בוצעה בדיקה.</div></div>
+<div class="card"><h2>מגבלות הבטיחות</h2><div>סיכון התחלתי מוצע לעסקה: <strong class="green">0.5%</strong> מההון</div><div class="line"></div><div>סיכון פתוח מצטבר מוצע: <strong>1.5%</strong></div><div class="line"></div><div class="amber">ללא נתוני Margin ופקודות סטופ חיים, המערכת לא נותנת אישור פתיחת עסקה.</div></div>
+</div>
+<div class="card"><h2>מה המערכת יודעת ומה לא?</h2><div id="freshness" class="hint">טרם סונכרן דוח IBKR.</div><p class="hint">Flex מספק תמונת דוח שאינה בהכרח עדכנית; נתוני Buying Power, Margin ופקודות פתוחות אינם זמינים בזמן אמת בחיבור זה.</p></div>
+</section>
+<section id="scanner" hidden>
+<div class="card"><h2>מנוע בדיקה טכנית</h2>
+<div class="controls"><div><label>סימול</label><input id="symbol" value="GOOGL" autocomplete="off" maxlength="15"></div><div><label>סוג סטאפ</label><select id="setup"><option value="pullback">Pullback</option><option value="breakout">20-day Breakout</option></select></div><button class="primary" id="scan">בדוק נתוני מניה</button></div>
+<div id="scan-result" class="result">עדיין לא נבדקה מניה.</div>
+<p class="hint">הנתונים מגיעים מנקודת קצה ציבורית לא רשמית של Yahoo. לא נבדקים כאן דוחות כספיים קרובים, נתוני מסחר תוך־יומי או פריצות מאומתות במחזור בזמן אמת.</p></div>
+</section>
+<section id="decision" hidden>
+<div class="card"><h2>Decision Gate — לפני כל עסקת Swing</h2><div class="controls"><div><label>סימול נבדק</label><input id="d-symbol" placeholder="GOOGL" maxlength="15"></div><div><label>תנאי שוק</label><select id="d-regime"><option value="unknown">לא אומת</option><option value="green">ירוק (על סמך בדיקה)</option><option value="yellow">מעורב</option><option value="red">אדום</option></select></div></div>
+<p class="hint">הבדיקות הידניות אינן מהוות אימות נתוני ברוקר. כל סטאפ חייב להיבדק מחדש.</p><div id="checks"></div>
+<button class="primary" id="evaluate" style="margin-top:12px">חשב התאמה</button><button class="secondary" id="clear-checks">אפס צ'קליסט</button><div id="decision-result" class="result">ממתין לבדיקה.</div></div></section>
+<section id="risk" hidden><div class="card"><h2>מחשבון סיכון ופוזיציה</h2>
+<div class="grid2"><div><label>הון עצמי ($) — הזנה ידנית</label><input type="number" id="equity" value="10000" min="0"></div><div><label>סיכון לעסקה (%)</label><input type="number" id="risk-pct" value="0.5" step="0.1" min="0"></div><div><label>מחיר כניסה ($)</label><input type="number" id="entry" value="150" step=".01"></div><div><label>סטופ ($)</label><input type="number" id="stop" value="142" step=".01"></div><div><label>עמלות לכל העסקה ($)</label><input type="number" id="fees" value="3" step=".01"></div><div><label>החלקה משוערת למניה ($)</label><input type="number" id="slip" value=".15" step=".01"></div></div>
+<button class="primary" id="calculate" style="margin-top:13px">חשב פוזיציה</button><div id="risk-result" class="result">ממתין לחישוב.</div><p class="hint">החישוב הוא אומדן; גאפים ומימושי Margin עלולים ליצור הפסד גבוה משמעותית מהמתוכנן.</p></div></section>
+<section id="journal" hidden><div class="card"><h2>יומן החלטות</h2><p class="hint">רשומות נשמרות רק בדפדפן הזה, לא בענן. ניתן להוריד גיבוי. אין לשמור סיסמאות או טוקנים ביומן.</p>
+<div class="grid2"><div><label>סימול</label><input id="j-symbol" maxlength="15"></div><div><label>מסלול</label><select id="j-type"><option>Swing Pullback</option><option>Swing Breakout</option><option>Fundamental</option></select></div></div><label>נימוק ותוכנית</label><textarea id="j-note" maxlength="1500"></textarea><div class="btnrow"><button class="primary" id="j-save">שמור רשומה</button><button class="secondary" id="j-export">ייצוא JSON</button></div><div id="j-items" style="margin-top:12px"></div></div></section>
+<section id="indicators" hidden><div class="grid2" id="guide"></div></section>
+<section id="ibkr" hidden><div class="card"><h2>IBKR Flex Web Service</h2><p>הטוקן וה-Query ID מוגדרים בצד השרת דרך Render Environment ולא בדפדפן.</p>
+<div class="result" id="flex-status">בודק הגדרות...</div><button class="primary" id="sync-flex" style="margin-top:12px">סנכרן דוח כעת</button><div id="flex-response" class="result">דוח טרם סונכרן.</div>
+<div class="line"></div><h3>פוזיציות לפי דוח</h3><div class="scroll"><table><thead><tr><th>סימול</th><th>כמות</th><th>שווי בדוח</th><th>עלות ממוצעת</th></tr></thead><tbody id="position-list"><tr><td colspan="4">אין נתונים</td></tr></tbody></table></div>
+<div class="banner">חשוב: Flex אינו חיבור Margin חי. אי אפשר לאמת דרישות בטוחות, Buying Power או הוראות Stop על בסיס דוח Flex בלבד. המערכת לא מבצעת מסחר.</div></div></section>
+</div>
+<script>
+(function(){
+const $=s=>document.querySelector(s);
+const pages=['dashboard','scanner','decision','risk','journal','indicators','ibkr'];
+document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>{const p=b.dataset.page;pages.forEach(x=>$('#'+x).hidden=x!==p);document.querySelectorAll('[data-page]').forEach(x=>x.classList.toggle('active',x.dataset.page===p));}));
+const checkedItems=[
+['market','בדקתי את מצב השוק בסגירת המסחר','לא להסתמך על פתיחה ירוקה שנעלמת תוך היום'],
+['structure','זיהיתי סטאפ טכני ברור ומוגדר','Pullback או Breakout לפי כללים מראש'],
+['confirm','קיבלתי טריגר אישור כניסה','לא כניסה מוקדמת מתוך FOMO'],
+['reports','בדקתי מועד דוח כספי ואירועים קרובים','המערכת לא מאמתת אוטומטית את לוח הדוחות'],
+['stop','תכננתי מראש סטופ מבוסס מבנה','לא להרחיק סטופ רק כדי להימנע מהפסד'],
+['sizing','חישבתי גודל פוזיציה ועמלות','סיכון התחלתי מוצע 0.5% מההון'],
+['openrisk','בדקתי סיכון מצטבר ופוזיציות קיימות','חייב אימות ב-IBKR; Flex לא מספק נתונים חיים'],
+['discipline','זו לא כניסה חוזרת אימפולסיבית אחרי הפסד','מנע רצף עסקאות בניסיון להשיב הפסדים'],
+['thesis','כתבתי מראש תנאי פסילת העסקה','אסור להפוך הפסד טכני להשקעה פונדמנטלית']
+];
+$('#checks').innerHTML=checkedItems.map(([id,title,sub])=>'<label class="check"><input data-check="'+id+'" type="checkbox"><span><strong>'+title+'</strong><br><span class="hint">'+sub+'</span></span></label>').join('');
+$('#clear-checks').onclick=()=>{document.querySelectorAll('[data-check]').forEach(x=>x.checked=false);$('#decision-result').textContent='הצ׳קליסט אופס.'};
+$('#evaluate').onclick=()=>{const ticked=[...document.querySelectorAll('[data-check]')].filter(x=>x.checked).length,reg=$('#d-regime').value,sym=$('#d-symbol').value.toUpperCase().trim();let reason='',verdict='';
+if(!/^[A-Z0-9.-]{1,12}$/.test(sym)){verdict='להמתין';reason='יש להזין סימול.'}
+else if(reg==='red'){verdict='לא מתאים';reason='תנאי השוק אדומים ומסנן הלונג חוסם כניסה.'}
+else if(ticked<checkedItems.length){verdict='להמתין';reason='הושלמו '+ticked+' מתוך '+checkedItems.length+' תנאי חובה.'}
+else if(reg!=='green'){verdict='להמתין';reason='מסנן השוק אינו ירוק ומאומת.'}
+else{verdict='עבר בדיקה ידנית — ללא אישור סיכון חי';reason='Flex לא מאמת Margin, פקודות פתוחות או חשיפה חיה. בדוק ידנית בברוקר לפני קבלת החלטה.'}
+$('#decision-result').innerHTML='<strong class="'+(verdict==='לא מתאים'?'red':'amber')+'">'+verdict+'</strong><p>'+reason+'</p><p class="hint">הצ׳קליסט הוא כלי לאכיפת כללים ניסיוניים, לא המלצת קנייה.</p>';};
+async function api(path){const r=await fetch(path,{cache:'no-store'});let obj;try{obj=await r.json()}catch{throw Error('Unexpected server response')};if(!r.ok)throw Error(obj.error||'HTTP '+r.status);return obj}
+const money=x=>x===null||x===undefined?'—':Number(x).toLocaleString('en-US',{maximumFractionDigits:2});
+function renderFlex(d){$('#d-pos').textContent=d.positions.length;$('#d-exec').textContent=money(d.executions);$('#d-pnl').textContent=d.realizedPnl===null?'—':money(d.realizedPnl)+' $';$('#d-fees').textContent=d.commissionTotal===null?'—':money(d.commissionTotal)+' $';$('#freshness').textContent='דוח נכון לתאריך: '+(d.asOf||'לא זמין')+' • נקלט: '+(d.fetchedAt||'לא ידוע')+'. אינו עדכני בזמן אמת.';$('#flex-response').textContent='סונכרן. '+d.executions+' ביצועים, '+d.closedLots+' Closed Lots. מידע בהתאם לשדות שבשאילתת Flex.';const body=$('#position-list');body.replaceChildren();(d.positions||[]).slice(0,80).forEach(p=>{const tr=document.createElement('tr');for(const x of [p.symbol,p.quantity,p.value,p.avg]){const td=document.createElement('td');td.textContent=x===null?'—':String(x??'—');tr.appendChild(td)}body.appendChild(tr)});if(!d.positions.length){const tr=document.createElement('tr');const td=document.createElement('td');td.colSpan=4;td.textContent='לא התקבלו פוזיציות. בדוק את שדות השאילתה.';tr.append(td);body.append(tr)}}
+async function status(){try{const s=await api('/api/status');$('#flex-status').textContent=s.flexConfigured?'החיבור מוגדר בשרת. סנכרון ידני זמין.':'חסרים Token ו-Query ID בסביבת השרת.';$('#top-status').textContent=s.flexConfigured?'IBKR Flex configured • Delayed report':'IBKR Flex not configured';if(s.lastSync)$('#freshness').textContent='מועד הסנכרון האחרון בשרת: '+s.lastSync+' (דוח מושהה)';}catch(e){$('#flex-status').textContent=e.message}}
+$('#sync-flex').onclick=async()=>{$('#flex-response').textContent='מבקש דוח מ-IBKR…';try{const d=await api('/api/flex');renderFlex(d);await status()}catch(e){$('#flex-response').textContent='שגיאת סנכרון: '+e.message}};
+$('#scan').onclick=async()=>{const s=$('#symbol').value.trim().toUpperCase();$('#scan-result').textContent='מחשב נתונים…';try{const d=await api('/api/market?symbol='+encodeURIComponent(s));const bull=d.price>d.sma150&&d.price>d.sma50&&d.sma50rising;const breakout=d.breakout20&&d.rvol!==null&&d.rvol>=1.2;const el=$('#scan-result');el.replaceChildren();const div=document.createElement('div');div.textContent=d.symbol+' | עדכון '+d.asOf+' | מחיר '+d.price+' | SMA20 '+d.sma20+' | SMA50 '+d.sma50+' | SMA150 '+d.sma150+' | SMA200 '+d.sma200+' | RVOL '+(d.rvol??'—');el.append(div);const info=document.createElement('p');info.textContent='מגמה: '+(bull?'חיובית לפי הכללים הראשוניים':'לא עומדת בכלל המגמה')+'. פריצה 20 יום + RVOL≥1.2: '+(breakout?'כן':'לא')+'. אין כאן אישור סופי ללא מצב שוק ונתוני חשבון מאומתים.';el.append(info)}catch(e){$('#scan-result').textContent='הבדיקה נכשלה: '+e.message}};
+$('#regime-button').onclick=async()=>{const el=$('#regime-output');el.textContent='מושך נתוני סוף יום…';try{const [spy,qqq]=await Promise.all([api('/api/market?symbol=SPY'),api('/api/market?symbol=QQQ')]);const g=[spy,qqq].every(d=>d.price>d.sma50&&d.price>d.sma200&&d.sma50rising);const red=[spy,qqq].every(d=>d.price<d.sma50&&d.price<d.sma200);el.textContent=(g?'ירוק לפי מחיר וממוצעים בלבד':red?'אדום לפי מחיר וממוצעים':'מעורב / להמתין')+' | SPY '+spy.asOf+' QQQ '+qqq.asOf+'. מסנן ראשוני ולא מאומת היסטורית; VIX ורוחב שוק לא נכללים.';if(g)$('#d-regime').value='green';else if(red)$('#d-regime').value='red';else $('#d-regime').value='yellow';}catch(e){el.textContent='נתוני שוק לא זמינים: '+e.message}};
+$('#calculate').onclick=()=>{const v=x=>Number($('#'+x).value);const [e,r,entry,stop,fees,slip]=['equity','risk-pct','entry','stop','fees','slip'].map(v);
+if(![e,r,entry,stop,fees,slip].every(Number.isFinite)||e<=0||r<=0||entry<=stop||stop<0||fees<0||slip<0){$('#risk-result').textContent='בדוק את הערכים: לונג דורש מחיר כניסה גבוה מהסטופ.';return}const budget=e*r/100,perShare=entry-stop+slip,qty=Math.max(0,Math.floor((budget-fees)/perShare));
+$('#risk-result').textContent='תקרת סיכון: $'+money(budget)+' | כמות לפי סיכון: '+qty+' | שווי פוזיציה: $'+money(qty*entry)+' | סיכון תיאורטי כולל עלויות: $'+money(qty*perShare+fees)+'. יש לאמת שאין חריגה מההון הפנוי ומחשיפת התיק.';};
+let journal=[];try{const j=JSON.parse(localStorage.getItem('edge_journal_v1')||'[]');if(Array.isArray(j))journal=j}catch{}
+function drawJournal(){const el=$('#j-items');el.replaceChildren();journal.slice(0,50).forEach(j=>{const d=document.createElement('div');d.className='card';const h=document.createElement('strong');h.textContent=j.symbol+' — '+j.type+' | '+j.date;const p=document.createElement('p');p.textContent=j.note;d.append(h,p);el.append(d)})}drawJournal();
+$('#j-save').onclick=()=>{const symbol=$('#j-symbol').value.trim().toUpperCase();if(!/^[A-Z0-9.-]{1,12}$/.test(symbol))return alert('יש להזין סימול תקין');journal.unshift({symbol,type:$('#j-type').value,note:$('#j-note').value.slice(0,1500),date:new Date().toLocaleString('he-IL')});journal=journal.slice(0,200);try{localStorage.setItem('edge_journal_v1',JSON.stringify(journal))}catch{}$('#j-note').value='';drawJournal()};
+$('#j-export').onclick=()=>{const b=new Blob([JSON.stringify(journal,null,2)],{type:'application/json'}),url=URL.createObjectURL(b),a=document.createElement('a');a.href=url;a.download='edge-journal.json';a.click();URL.revokeObjectURL(url)};
+const docs=[['SMA 150/200','ממוצע פשוט לזיהוי מגמה רחבה; מחיר מעליו לא מבטיח המשך עלייה.'],['EMA 20/50','ממוצע אקספוננציאלי; מגיב מהר יותר למחיר ועוזר לזהות Pullback במגמה.'],['DEMA','שני EMA המשולבים להפחתת השהיה. מהיר יותר אך עלול לייצר איתותי שווא.'],['VWAP / Anchored VWAP','מחיר ממוצע משוקלל מחזור, מהפתיחה או מאירוע עיגון נבחר. מעליו אינו אישור קנייה בפני עצמו.'],['RSI','מתנד מומנטום 0–100; קריאת Oversold לא מסמנת בהכרח תחתית.'],['ATR','תנודתיות במחיר ולא כיוון; שימושי לסטופים מותאמי תנודתיות.'],['RVOL','יחס מחזור מול תקופת ייחוס; עשוי לתמוך בפריצה אך תלוי בשעה ובהגדרה.'],['Relative Strength vs SPY','ביצועי מניה ביחס למדד SPY; לא זהה ל-RSI.'],['VIX','מדד ציפיות לתנודתיות באופציות S&P 500; אינו חיזוי כיוון חד-משמעי.'],['עמלות וריבית','יש לחשב עמלות, החלקה, עלות מימון יומית ומס לפני הערכת תוחלת.']];
+$('#guide').innerHTML=docs.map(([title,content])=>'<div class="card"><h2>'+title+'</h2><p class="small muted">'+content+'</p></div>').join('');
+status();
+})();
+</script></body></html>
