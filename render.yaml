@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: edge-trading-os-private
+    runtime: python
+    plan: free
+    region: frankfurt
+    buildCommand: echo ready
+    startCommand: python app.py
+    autoDeployTrigger: commit
+    envVars:
+      - key: EDGE_USERNAME
+        sync: false
+      - key: EDGE_PASSWORD
+        sync: false
+      - key: IBKR_FLEX_TOKEN
+        sync: false
+      - key: IBKR_FLEX_QUERY_ID
+        sync: false
